@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Kalon Unisex Salon - Electronic City, Bengaluru</title>
+    <meta name="description" content="The Kalon Unisex Salon in Electronic City, Bengaluru offers haircuts, colour, keratin, facials and grooming in a premium unisex space. Book via WhatsApp or call 08861267491.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f5f2ec;
+            line-height: 1.6;
+            background: #090909;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        :root {
+            --primary: #d4a850;       /* gold accent */
+            --primary-soft: #f1cd79;
+            --dark: #050505;
+            --dark-elevated: #111111;
+            --border-soft: #262626;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(5,5,5,0.96);
+            backdrop-filter: blur(16px);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        nav .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f5f2ec;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        nav .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 0%, #ffffff 0%, #f8e6b7 20%, #d4a850 55%, #111111 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111111;
+            box-shadow: 0 0 16px rgba(212,168,80,0.7);
+            font-size: 1.1rem;
+        }
+
+        .logo-sub {
+            display: block;
+            font-size: 0.7rem;
+            color: #a3946b;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            color: #e7e1d2;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.6px;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-soft));
+            transition: width 0.25s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile nav */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 22px;
+            height: 2px;
+            background: #f5f2ec;
+            border-radius: 4px;
+            transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0.6rem 0;
+            }
+
+            .nav-inner {
+                position: relative;
+                z-index: 1001;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: #000000; /* Full screen black */
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                padding: 5rem 2rem 2rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.35s ease, opacity 0.35s ease;
+                gap: 0;
+                z-index: 1000;
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: flex;
+                align-items: baseline;
+                width: 100%;
+                padding: 0.7rem 0;
+                font-size: 1.1rem;
+                line-height: 1.3;
+                color: #ffffff;
+                letter-spacing: 1.5px;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+                position: relative;
+                z-index: 1002;
+            }
+
+            .menu-toggle.open span:nth-child(1) {
+                transform: translateY(6px) rotate(45deg);
+            }
+
+            .menu-toggle.open span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.open span:nth-child(3) {
+                transform: translateY(-6px) rotate(-45deg);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background:
+                radial-gradient(circle at top left, rgba(212,168,80,0.25) 0%, transparent 50%),
+                radial-gradient(circle at 80% 0, rgba(255,255,255,0.09) 0%, transparent 55%),
+                #050505;
+            position: relative;
+            overflow: hidden;
+            padding: 4.5rem 0 4rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(255,255,255,0.04) 0, transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(212,168,80,0.18) 0, transparent 55%);
+            opacity: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+            gap: 2.6rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.7rem;
+            color: #f9f4e7;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+
+        .hero-tagline {
+            font-size: 1rem;
+            color: #c3b89f;
+            max-width: 520px;
+            margin-bottom: 1.3rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .hero-pill {
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(18,18,18,0.9);
+            border: 1px solid rgba(212,168,80,0.55);
+            font-size: 0.8rem;
+            color: #e4d6b3;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .hero-pill i {
+            color: var(--primary-soft);
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 0.85rem 1.9rem;
+            border-radius: 999px;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.8);
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(0,0,0,1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-radius: 999px;
+            border: 1px solid rgba(245,242,236,0.5);
+            padding: 0.75rem 1.6rem;
+            color: #f5f2ec;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            cursor: pointer;
+        }
+
+        .btn-outline i {
+            color: var(--primary-soft);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.6rem;
+            margin-top: 1.4rem;
+            font-size: 0.86rem;
+            color: #b4aa93;
+        }
+
+        .hero-meta i {
+            color: var(--primary-soft);
+            margin-right: 0.3rem;
+        }
+
+        .hero-card {
+            background: radial-gradient(circle at top left, #1b1b1b 0%, #050505 60%);
+            color: #f5f2ec;
+            border-radius: 22px;
+            padding: 1.9rem 1.7rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .hero-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .hero-card-header h3 {
+            font-size: 1rem;
+            color: #fdf7ea;
+        }
+
+        .hero-badge {
+            background: rgba(212,168,80,0.16);
+            border-radius: 999px;
+            padding: 0.25rem 0.85rem;
+            font-size: 0.75rem;
+            color: #f1cd79;
+        }
+
+        .hero-card-text {
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            color: #d2c7af;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-stat strong {
+            display: block;
+            font-size: 1.05rem;
+            color: #f7f1e2;
+        }
+
+        .hero-stat span {
+            font-size: 0.78rem;
+            color: #b7ac93;
+        }
+
+        .hero-timing {
+            font-size: 0.84rem;
+            color: #ccbfa3;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .hero-timing i {
+            color: #3aa76d;
+        }
+
+        .hero-image {
+            margin-top: 1.2rem;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            display: block;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .hero-image-tag {
+            position: absolute;
+            bottom: 0.6rem;
+            left: 0.7rem;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                margin-top: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 3.8rem 0 3.2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #f7f1e2;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title span {
+            color: var(--primary-soft);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #b6ac9a;
+            margin-bottom: 2.3rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 3.5rem 0;
+            background: #0c0c0c;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.17fr) minmax(0,1fr);
+            gap: 2.4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 1.7rem;
+            margin-bottom: 0.7rem;
+            color: #fdf6e8;
+        }
+
+        .about-content p {
+            font-size: 0.95rem;
+            color: #c3b89f;
+            margin-bottom: 0.7rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+            gap: 1.3rem;
+            margin-top: 1.2rem;
+        }
+
+        .info-box {
+            background: #111111;
+            border-radius: 12px;
+            padding: 1.1rem 1rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.75);
+            border: 1px solid #262626;
+        }
+
+        .info-box h3 {
+            font-size: 0.95rem;
+            color: #f1cd79;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-box p {
+            font-size: 0.88rem;
+            color: #b5aa93;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-main {
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.9);
+        }
+
+        .about-image-main img {
+            width: 100%;
+            display: block;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .about-floating {
+            position: absolute;
+            bottom: -16px;
+            right: 10px;
+            background: #050505;
+            color: #f5f2ec;
+            padding: 0.7rem 0.9rem;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            box-shadow: 0 12px 32px rgba(0,0,0,1);
+            border: 1px solid rgba(212,168,80,0.4);
+        }
+
+        .about-floating strong {
+            display: block;
+            font-size: 0.95rem;
+            color: #f1cd79;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .about-floating {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 3.5rem 0;
+            background: #050505;
+        }
+
+        .services-grid {
+            margin-top: 2.2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+            gap: 1.7rem;
+        }
+
+        .service-card {
+            background: #0f0f0f;
+            border-radius: 14px;
+            padding: 1.4rem 1.3rem;
+            box-shadow: 0 14px 32px rgba(0,0,0,0.95);
+            border: 1px solid #262626;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -30%;
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, rgba(212,168,80,0.22) 0, transparent 60%);
+        }
+
+        .service-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(212,168,80,0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-soft);
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-header h3 {
+            font-size: 0.98rem;
+            color: #f7f1e2;
+        }
+
+        .service-price {
+            font-size: 0.85rem;
+            color: #f1cd79;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: #c1b69f;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-tags {
+            font-size: 0.75rem;
+            color: #a89b83;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 3.5rem 0;
+            background: #0b0b0b;
+        }
+
+        .gallery-grid {
+            margin-top: 2.2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+            gap: 1.6rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 230px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0,0,0,1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, rgba(0,0,0,0.12), rgba(0,0,0,0.88));
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 0.9rem;
+            color: #fff;
+            font-size: 0.86rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 3.5rem 0;
+            background: #050505;
+            color: #f5f2ec;
+        }
+
+        .reviews .section-title {
+            color: #fef7e9;
+        }
+
+        .reviews .section-subtitle {
+            color: #b8ae9b;
+        }
+
+        .reviews-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .rating-box {
+            text-align: center;
+            background: radial-gradient(circle at top, #f8e09d 0%, #d4a850 45%, #91702f 100%);
+            color: #1a140b;
+            padding: 2.3rem 1.6rem;
+            border-radius: 18px;
+            margin-bottom: 2.4rem;
+            box-shadow: 0 22px 50px rgba(0,0,0,0.9);
+        }
+
+        .rating-box .stars {
+            font-size: 1.7rem;
+            margin: 0.2rem 0 0.6rem;
+            color: #5b461f;
+        }
+
+        .rating-number {
+            font-size: 2.4rem;
+            font-weight: 700;
+        }
+
+        .rating-sub {
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .review-cards {
+            display: grid;
+            gap: 1.4rem;
+        }
+
+        .review-card {
+            background: #101010;
+            padding: 1.3rem 1.3rem;
+            border-radius: 14px;
+            box-shadow: 0 14px 34px rgba(0,0,0,1);
+            border-left: 3px solid #d4a850;
+        }
+
+        .review-stars {
+            color: #fdd835;
+            margin-bottom: 0.3rem;
+            font-size: 0.8rem;
+        }
+
+        .review-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .review-text {
+            font-size: 0.88rem;
+            color: #d5cab3;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 3.5rem 0 3.2rem;
+            background: #050505;
+            color: #f5f2ec;
+        }
+
+        .contact .section-title {
+            color: #fef7e9;
+        }
+
+        .contact .section-subtitle {
+            color: #b8ae9b;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+            gap: 2.5rem;
+            align-items: flex-start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.7rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-item .icon {
+            font-size: 1.3rem;
+            color: var(--primary-soft);
+            margin-top: 0.2rem;
+        }
+
+        .contact-item h3 {
+            font-size: 0.98rem;
+            margin-bottom: 0.35rem;
+            color: #f8f2e4;
+        }
+
+        .contact-item p {
+            font-size: 0.9rem;
+            color: #c3b89f;
+        }
+
+        .contact-item a {
+            color: var(--primary-soft);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: #ffffff;
+        }
+
+        .map-wrapper {
+            margin-top: 0.6rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #262626;
+            height: 230px;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .appointment-form {
+            background: #0f0f0f;
+            padding: 1.8rem 1.6rem;
+            border-radius: 16px;
+            border: 1px solid #262626;
+            box-shadow: 0 16px 40px rgba(0,0,0,1);
+        }
+
+        .appointment-form h3 {
+            margin-bottom: 1rem;
+            font-size: 1.02rem;
+            color: #fdf7e9;
+        }
+
+        .form-group {
+            margin-bottom: 0.9rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.84rem;
+            color: #b8ae9b;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 6px;
+            border: 1px solid #3b3b3b;
+            background: #050505;
+            color: #f5f2ec;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #948b77;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4a850;
+            background: #090909;
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.3rem;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(0,0,0,0.9);
+        }
+
+        .note {
+            font-size: 0.78rem;
+            color: #a99f8b;
+            margin-top: 0.45rem;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        footer {
+            background: #050505;
+            color: #a79d89;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.8rem;
+            border-top: 1px solid #262626;
+        }
+
+        footer a {
+            color: var(--primary-soft);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-inner">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-scissors"></i>
+                </div>
+                <div>
+                    The Kalon
+                    <span class="logo-sub">Unisex Salon · E‑City</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <h1>The Kalon <span>Unisex Salon</span></h1>
+                <p class="hero-tagline">
+                    A premium unisex salon in Electronic City offering hair, skin and grooming services in a stylish, dark‑and‑gold space — designed for people who take their look seriously.[web:51]
+                </p>
+
+                <div class="hero-badges">
+                    <div class="hero-pill">
+                        <i class="fas fa-star"></i> 4.4+ rated by customers[web:50][web:54]
+                    </div>
+                    <div class="hero-pill">
+                        <i class="fas fa-user-tie"></i> Skilled hair, skin & grooming team[web:51]
+                    </div>
+                    <div class="hero-pill">
+                        <i class="fas fa-chair"></i> Spacious, modern salon ambience[web:55]
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="scrollToAppointment()">
+                        <i class="fab fa-whatsapp"></i> Book on WhatsApp
+                    </button>
+                    <a href="tel:+918861267491" class="btn-outline">
+                        <i class="fas fa-phone"></i> Call 08861267491
+                    </a>
+                </div>
+
+                <div class="hero-meta">
+                    <div><i class="fas fa-location-dot"></i>Neeladri Road, Electronic City, Bengaluru[web:51]</div>
+                    <div><i class="fas fa-clock"></i>Typical hours: around 10:00 AM – 9:00 PM (call to confirm)[web:50]</div>
+                    <div><i class="fas fa-calendar-check"></i>Walk‑in & appointment friendly[web:50]</div>
+                </div>
+            </div>
+
+            <aside class="hero-card fade-up">
+                <div class="hero-card-header">
+                    <h3>Today at The Kalon</h3>
+                    <span class="hero-badge">Unisex • Premium</span>
+                </div>
+                <p class="hero-card-text">
+                    From quick office‑ready cuts to complete transformations with colour, keratin and styling, our stylists help you walk out with a finish that fits your personality and routine.[web:51]
+                </p>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>Hair</strong>
+                        <span>Cuts, colour, keratin & styling[web:51]</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Skin</strong>
+                        <span>Facials & basic spa treatments[web:50][web:51]</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Grooming</strong>
+                        <span>Beard, waxing, threading & more[web:54]</span>
+                    </div>
+                </div>
+
+                <div class="hero-timing">
+                    <i class="fas fa-circle"></i>
+                    Same‑day slots often available — send a quick WhatsApp to block your time.
+                </div>
+
+                <div class="hero-image">
+                    <img src="https://images.pexels.com/photos/3738346/pexels-photo-3738346.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Modern unisex salon interior">
+                    <div class="hero-image-tag">Dark, modern interior with focused lighting</div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About <span>The Kalon</span></h2>
+            <p class="section-subtitle">
+                A branded unisex salon experience in Electronic City, known for consistent work, detailed consultations and a clean, contemporary space.[web:51][web:52]
+            </p>
+
+            <div class="about-grid">
+                <div class="about-content fade-up">
+                    <h2>Where style meets comfort.</h2>
+                    <p>
+                        The Kalon Unisex Salon brings together experienced stylists, premium products and a spacious layout so that every visit feels professional yet comfortable.[web:51][web:55]
+                    </p>
+                    <p>
+                        Whether you’re coming in for a quick trim, a full colour service or a skin clean‑up, our team listens first and then suggests what will suit your face shape, hair texture and lifestyle.[web:51]
+                    </p>
+
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <h3>Unisex & Family‑Friendly</h3>
+                            <p>Designed for men, women and kids, with separate focus on each segment’s styling and comfort needs.[web:51]</p>
+                        </div>
+                        <div class="info-box">
+                            <h3>Detail‑Obsessed Styling</h3>
+                            <p>From fades to layers to creative colour, we focus on clean sections, balanced lines and a polished finish.[web:51][web:59]</p>
+                        </div>
+                        <div class="info-box">
+                            <h3>Skin & Spa Add‑ons</h3>
+                            <p>Facials, clean‑ups and spa‑style services that complement your hair services in one visit.[web:50][web:51]</p>
+                        </div>
+                        <div class="info-box">
+                            <h3>Deal‑Friendly Packages</h3>
+                            <p>Service combinations and offers published on deal platforms from time to time, keeping premium grooming accessible.[web:51][web:52]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image fade-up">
+                    <div class="about-image-main">
+                        <img src="https://images.pexels.com/photos/3738341/pexels-photo-3738341.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Salon interior with chairs and mirrors">
+                    </div>
+                    <div class="about-floating">
+                        <strong>Premium E‑City address</strong>
+                        Above restaurants & shops on Neeladri Road, easy to locate and access.[web:51]
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our <span>Services</span></h2>
+            <p class="section-subtitle">
+                A wide range of hair, skin and grooming services with curated packages and offers starting around ₹499 on select platforms.[web:51][web:54]
+            </p>
+
+            <div class="services-grid fade-up">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-user"></i></div>
+                    <div class="service-header">
+                        <h3>Men's Haircut & Beard</h3>
+                        <span class="service-price">From ₹299 (approx)</span>
+                    </div>
+                    <p>Classic, office‑ready and trend‑driven haircuts with beard trims, shaping and shave options.</p>
+                    <div class="service-tags">Cut • Beard • Shave • Styling</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-female"></i></div>
+                    <div class="service-header">
+                        <h3>Women's Cut & Styling</h3>
+                        <span class="service-price">From ₹499 (approx)</span>
+                    </div>
+                    <p>Layered cuts, trims and blow‑drys customised to your hair type and daily routine.</p>
+                    <div class="service-tags">Cut • Blow‑dry • Styling</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brush"></i></div>
+                    <div class="service-header">
+                        <h3>Hair Colour & Highlights</h3>
+                        <span class="service-price">Package based</span>
+                    </div>
+                    <p>Global colour, balayage, streaks and grey coverage using professional shade guidance.</p>
+                    <div class="service-tags">Global • Balayage • Streaks</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-water"></i></div>
+                    <div class="service-header">
+                        <h3>Keratin & Smoothening</h3>
+                        <span class="service-price">Consult for quote</span>
+                    </div>
+                    <p>Treatments to manage frizz and improve smoothness and shine, with after‑care guidance.</p>
+                    <div class="service-tags">Keratin • Smoothening • Care</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-face-smile"></i></div>
+                    <div class="service-header">
+                        <h3>Facials & Cleanups</h3>
+                        <span class="service-price">From ₹599 (approx)</span>
+                    </div>
+                    <p>Skin‑type based facials and clean‑ups that work well with your hair appointment day.</p>
+                    <div class="service-tags">Facials • Cleanup • Detan</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-child"></i></div>
+                    <div class="service-header">
+                        <h3>Kids' Haircuts</h3>
+                        <span class="service-price">From ₹249 (approx)</span>
+                    </div>
+                    <p>Quick and patient haircuts for kids with a focus on comfort and neat finishing.</p>
+                    <div class="service-tags">Boys • Girls • School cuts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Salon <span>Gallery</span></h2>
+            <p class="section-subtitle">
+                A feel of the interiors and work — dark base, focused lights and clean sections at each station.
+            </p>
+
+            <div class="gallery-grid fade-up">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/3992871/pexels-photo-3992871.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Stylist working on client hair">
+                    <div class="gallery-overlay">Styling chairs with focused overhead lighting</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/3738345/pexels-photo-3738345.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Salon mirrors and modern setup">
+                    <div class="gallery-overlay">Mirrors and stations in a modern unisex layout</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/3993448/pexels-photo-3993448.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Hair colouring in process">
+                    <div class="gallery-overlay">Colour, highlights and transformation services</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/3738357/pexels-photo-3738357.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Salon wash station">
+                    <div class="gallery-overlay">Relaxed wash area to complete your service</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews">
+        <div class="container reviews-inner">
+            <h2 class="section-title">Customer <span>Feedback</span></h2>
+            <p class="section-subtitle">
+                Hundreds of reviews across platforms highlight consistent work, courteous staff and value‑for‑money packages.[web:50][web:52][web:58]
+            </p>
+
+            <div class="rating-box fade-up">
+                <h3>Rated Around 4.4 / 5</h3>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <div class="rating-number">4.4 / 5</div>
+                <div class="rating-sub">Average from multiple review sources including Justdial and deal platforms.[web:50][web:52][web:54]</div>
+            </div>
+
+            <div class="review-cards fade-up">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-name">Haircut & Beard Client</div>
+                    <div class="review-text">
+                        “Good place in Electronic City for regular cuts and beard. Stylists suggest what will suit and the finish is clean.”[web:50][web:53]
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="review-name">Colour & Smoothening Client</div>
+                    <div class="review-text">
+                        “Did my colour and smoothening here. They explained the process and after‑care, results were as expected for the budget.”[web:51][web:59]
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-name">Family Visit</div>
+                    <div class="review-text">
+                        “We use it as a family salon – neat place, polite staff and reasonable pricing when you club services.”[web:50][web:51]
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Appointment -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact & <span>Bookings</span></h2>
+            <p class="section-subtitle">
+                Call directly or send a WhatsApp message with your preferred service and timing — the team will confirm and guide you.[web:50][web:51]
+            </p>
+
+            <div class="contact-grid">
+                <div class="contact-info fade-up">
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-location-dot"></i></div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>
+                                The Kalon Unisex Salon<br>
+                                Above Thalassery Restaurant, Neeladri Road,<br>
+                                Electronic City, Bengaluru, Karnataka.[web:51][web:52]
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h3>Call / WhatsApp</h3>
+                            <p>
+                                <a href="tel:+918861267491">08861267491</a><br>
+                                Save the number and send a WhatsApp message for quick booking.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h3>Timings</h3>
+                            <p>
+                                Typically open daily around 10:00 AM – 9:00 PM (may vary by day).<br>
+                                Call ahead to confirm closing time for your visit.[web:50]
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="map-wrapper">
+                        <!-- Replace with precise Google Maps embed for The Kalon Unisex Salon -->
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.04!2d77.6453!3d12.8420!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sThe%20Kalon%20Unisex%20Salon!5e0!3m2!1sen!2sin!4v1700000000000"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="appointment-form fade-up" id="appointment">
+                    <h3>WhatsApp Appointment Request</h3>
+                    <form onsubmit="sendWhatsApp(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Mobile Number</label>
+                            <input type="tel" id="phone" placeholder="10‑digit mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Required</label>
+                            <select id="service" required>
+                                <option value="">Select a service</option>
+                                <option>Men's Haircut & Beard</option>
+                                <option>Women's Haircut & Styling</option>
+                                <option>Hair Colour / Highlights</option>
+                                <option>Keratin / Smoothening</option>
+                                <option>Facial / Cleanup</option>
+                                <option>Kids' Haircut</option>
+                                <option>Other / Custom</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Preferred Time</label>
+                            <input type="time" id="time" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Extra Details (optional)</label>
+                            <textarea id="message" rows="3" placeholder="Eg. current hair length, colour idea, any timing constraints"></textarea>
+                        </div>
+                        <button type="submit" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Send Request on WhatsApp
+                        </button>
+                        <p class="note">
+                            You’ll be redirected to WhatsApp with a pre‑filled message to The Kalon on 08861267491. Review and tap send to share it.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        The Kalon Unisex Salon, Electronic City, Bengaluru • © <span id="year"></span> All rights reserved. Designed to reflect a bold, premium unisex brand.
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('open');
+        });
+
+        // Close menu on link click (mobile)
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                menuToggle.classList.remove('open');
+            });
+        });
+
+        // Scroll to appointment form
+        function scrollToAppointment() {
+            const el = document.getElementById('appointment');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // WhatsApp appointment sender
+        function sendWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !phone || !service || !date || !time) {
+                alert('Please fill all required fields before sending.');
+                return;
+            }
+
+            // Your given Kalon number in full international format without +
+            const salonNumber = '918861267491';
+
+            let text =
+                'Hi The Kalon Unisex Salon (Electronic City),%0A%0AI would like to book an appointment.%0A%0A' +
+                'Name: ' + encodeURIComponent(name) + '%0A' +
+                'Mobile: ' + encodeURIComponent(phone) + '%0A' +
+                'Service: ' + encodeURIComponent(service) + '%0A' +
+                'Preferred Date: ' + encodeURIComponent(date) + '%0A' +
+                'Preferred Time: ' + encodeURIComponent(time);
+
+            if (message) {
+                text += '%0AExtra Details: ' + encodeURIComponent(message);
+            }
+
+            text += '%0A%0APlease confirm if this slot is available.';
+
+            const waUrl = 'https://wa.me/' + salonNumber + '?text=' + text;
+            window.open(waUrl, '_blank');
+        }
+
+        // Fade-up on scroll
+        const observer = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.16 }
+        );
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
